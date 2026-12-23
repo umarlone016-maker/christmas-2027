@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152e">
+<title>Santa Tracker 2026 | Christmas Countdown</title>
+<style>
+:root{--bg:#07152e;--panel:#102747;--panel2:#0b203d;--gold:#ffd166;--red:#ef476f;--green:#06d6a0;--white:#f5f8ff;--muted:#a9bad3}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1c4771 0,#07152e 55%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{padding:22px 5vw 12px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{font-size:38px}.brand h1{font-size:clamp(20px,3vw,32px);margin:0;letter-spacing:.5px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.pill{border:1px solid #426080;background:#102747;padding:9px 14px;border-radius:30px;color:#dbeafe;font-size:12px}
+main{width:min(1200px,92vw);margin:12px auto 34px}.hero{text-align:center;padding:22px 10px 24px}.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:3px;font-size:12px}.hero h2{font-size:clamp(27px,5vw,52px);margin:10px 0 8px}.hero p{color:var(--muted);margin:0}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:700px;margin:25px auto 0}.unit{background:linear-gradient(145deg,#16385e,#0c2140);border:1px solid #2b5075;border-radius:15px;padding:17px 8px;box-shadow:0 12px 30px #0003}.num{font-size:clamp(28px,5vw,48px);font-weight:800;color:white;font-variant-numeric:tabular-nums}.label{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:5px}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:18px}.panel{background:linear-gradient(145deg,#102747,#0a1d38);border:1px solid #284766;border-radius:18px;overflow:hidden;box-shadow:0 16px 38px #0003}.panel-head{padding:16px 19px;border-bottom:1px solid #284766;display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h3{margin:0;font-size:15px;letter-spacing:1px}.live{font-size:10px;color:#ffb8c5;letter-spacing:1.5px}.live:before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:7px;box-shadow:0 0 9px var(--red)}
+.mapwrap{padding:12px;background:#091b34}.map{width:100%;height:auto;display:block;border-radius:12px;background:radial-gradient(ellipse,#14385b,#0a1b32)}.land{fill:#24496a;stroke:#4a7390;stroke-width:1.4}.route{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:8 8;stroke-linecap:round;opacity:.9}.santa{font-size:30px;filter:drop-shadow(0 0 7px #ffd166)}.map-caption{padding:0 18px 16px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.side{display:flex;flex-direction:column;gap:16px}.stat{padding:18px}.stat .small{color:var(--muted);font-size:11px;letter-spacing:1.5px}.stat .big{font-size:23px;font-weight:bold;margin:8px 0}.stat p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.route-list{padding:4px 18px 15px}.stop{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #284766}.stop:last-child{border:0}.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px #ffd166}.stop strong{font-size:13px}.stop span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+footer{text-align:center;color:#8298b4;font-size:11px;padding:8px 15px 25px;line-height:1.6}
+@media(max-width:760px){header{padding-top:16px}.grid{grid-template-columns:1fr}.countdown{gap:7px}.unit{padding:13px 4px}.label{letter-spacing:1px;font-size:9px}.pill{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">🎅</div><div><h1>SANTA TRACKER 2026</h1><p>Christmas is on the way</p></div></div>
+ <div class="pill">🎄 DECEMBER 24–25, 2026</div>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow">THE NORTH POLE IS GETTING READY</div>
+  <h2 id="headline">Where is Santa?</h2>
+  <p id="subhead">The countdown to Santa's Christmas journey has begun.</p>
+  <div class="countdown" aria-label="Countdown to Christmas Eve">
+   <div class="unit"><div class="num" id="days">000</div><div class="label">DAYS</div></div>
+   <div class="unit"><div class="num" id="hours">00</div><div class="label">HOURS</div></div>
+   <div class="unit"><div class="num" id="minutes">00</div><div class="label">MINUTES</div></div>
+   <div class="unit"><div class="num" id="seconds">00</div><div class="label">SECONDS</div></div>
+  </div>
+ </section>
+ <section class="grid">
+  <div class="panel">
+   <div class="panel-head"><h3>🌍 SANTA'S WORLD MAP</h3><span class="live" id="status">COUNTDOWN</span></div>
+   <div class="mapwrap">
+    <svg class="map" viewBox="0 0 900 430" role="img" aria-label="Illustrated world map showing Santa's planned route">
+     <defs><pattern id="stars" width="65" height="55" patternUnits="userSpaceOnUse"><circle cx="9" cy="12" r="1" fill="#8db4d2" opacity=".5"/><circle cx="42" cy="35" r="1" fill="#8db4d2" opacity=".35"/></pattern></defs>
+     <rect width="900" height="430" fill="url(#stars)"/>
+     <path class="land" d="M75 105l42-40 62-13 38 22 37-8 34 25-12 29-35 10-20 34-38 8-19 35-36-12-18-35-38-8-19-47z M260 218l35 8 26 35-8 55-24 42-18 48-23-21-5-55-20-45 8-40z M405 92l45-27 61 7 28 26 47-9 36 20 55-6 41 31-18 27-42 1-28 31-39-8-22 32-36-10-22-37-34-4-22-31-36-2-18-23z M472 218l45-10 37 23 20 45-17 53-32 42-29-16-8-42-24-40z M665 295l50-17 47 17 22 31-34 22-55-7-37-22z"/>
+     <path class="route" d="M450 78 Q510 110 590 150 T735 230 T650 310 T490 280 T300 220 T150 155"/>
+     <g id="santaMarker" transform="translate(450 78)"><text class="santa" text-anchor="middle" dominant-baseline="middle">🛷</text></g>
+     <g fill="#ffd166"><circle cx="450" cy="78" r="4"/><circle cx="590" cy="150" r="4"/><circle cx="735" cy="230" r="4"/><circle cx="650" cy="310" r="4"/><circle cx="490" cy="280" r="4"/><circle cx="300" cy="220" r="4"/><circle cx="150" cy="155" r="4"/></g>
+     <g fill="#d9e8f5" font-family="Arial" font-size="13"><text x="420" y="52">NORTH POLE</text><text x="560" y="135">ASIA</text><text x="735" y="210">PACIFIC</text><text x="610" y="345">AUSTRALIA</text><text x="455" y="305">AFRICA</text><text x="260" y="200">EUROPE</text><text x="95" y="135">AMERICA</text></g>
+    </svg>
+   </div>
+   <div class="map-caption"><span>✨ Animated illustrative route</span><span id="mapNote">Santa is preparing at the North Pole</span></div>
+  </div>
+  <div class="side">
+   <div class="panel stat"><div class="small">📍 CURRENT LOCATION</div><div class="big" id="location">North Pole</div><p id="locationNote">Santa and the elves are preparing for the journey.</p></div>
+   <div class="panel"><div class="panel-head"><h3>🎁 JOURNEY STOPS</h3><span class="live">SCHEDULE</span></div>
+    <div class="route-list">
+     <div class="stop"><i class="dot"></i><div><strong>North Pole</strong><span>Santa's workshop</span></div></div>
+     <div class="stop"><i class="dot"></i><div><strong>Asia & Pacific</strong><span>First celebrations</span></div></div>
+     <div class="stop"><i class="dot"></i><div><strong>Australia</strong><span>Christmas Eve visits</span></div></div>
+     <div class="stop"><i class="dot"></i><div><strong>Europe & Africa</strong><span>Across the continents</span></div></div>
+     <div class="stop"><i class="dot"></i><div><strong>Americas</strong><span>Final journey west</span></div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>Fan-made Christmas countdown experience. Not affiliated with or endorsed by NORAD or the official NORAD Tracks Santa program. This page displays an illustrative route, not live satellite tracking.</footer>
+<script>
+const target = new Date('2026-12-24T00:00:00');
+const ids = ['days','hours','minutes','seconds'];
+function update(){
+ const now = new Date(); let diff = target-now;
+ if(diff>0){
+  const d=Math.floor(diff/86400000); diff%=86400000;
+  const h=Math.floor(diff/3600000); diff%=3600000;
+  const m=Math.floor(diff/60000); const s=Math.floor((diff%60000)/1000);
+  [String(d).padStart(3,'0'),String(h).padStart(2,'0'),String(m).padStart(2,'0'),String(s).padStart(2,'0')].forEach((v,i)=>document.getElementById(ids[i]).textContent=v);
+ }else{
+  ids.forEach(id=>document.getElementById(id).textContent='00');
+  document.getElementById('headline').textContent='Merry Christmas! 🎄';
+  document.getElementById('subhead').textContent='Christmas Eve has arrived. Santa’s journey is ready to begin!';
+  document.getElementById('status').textContent='CHRISTMAS EVE';
+  document.getElementById('location').textContent='Journey day';
+  document.getElementById('locationNote').textContent='This is a festive fan-made display, not a live tracking feed.';
+  document.getElementById('mapNote').textContent='Illustrative route only';
+ }
+}
+update();setInterval(update,1000);
+const marker=document.getElementById('santaMarker');
+const points=[[450,78],[590,150],[735,230],[650,310],[490,280],[300,220],[150,155]];
+let p=0;
+setInterval(()=>{p=(p+1)%points.length;marker.setAttribute('transform',`translate(${points[p][0]} ${points[p][1]})`);},3500);
+</script>
+</body>
+</html>
